@@ -17,7 +17,7 @@
 <h1>Quadrupedal locomotion on uneven terrain</h1>
 <p class="meta">Intern at MAUM AI, Aug – Sep 2026</p>
 <p class="links"><a href="https://github.com/JINWOOSEO21/Go2-Locomotion">Code</a></p>
-<p class="lead">A single walking policy that takes a quadrupedal robot, the Unitree Go2, over flat ground, slopes and stairs. I built the whole project myself, from training in Isaac Lab to deployment on the real robot.</p>
+<p class="lead">I wanted a single policy that lets a quadrupedal robot, the Unitree Go2, walk on flat ground, slopes and stairs.</p>
 
 <div class="pair clips">
 <figure><video src="images/go2-real.mp4" poster="images/go2-real.jpg" autoplay muted loop playsinline aria-label="A real Unitree Go2 walks up a slope and down the other side"></video>
@@ -29,8 +29,8 @@
 <figure><div class="scroll"><img src="images/go2-policy.svg" alt="Policy diagram. LiDAR and odometry make an elevation map, which joins body sensing and history as the input to one policy that outputs actions."></div>
 <figcaption>The policy reads a height map of the ground, the robot's own joint and body sensing, and a short history. Orange parts exist only in simulation.</figcaption></figure>
 
-<h2>From depth camera to LiDAR</h2>
-<p>The first version followed the teacher and student setup of <a href="https://arxiv.org/abs/2309.14341">Extreme Parkour</a>, with a front depth camera as the input. I changed the modality to LiDAR, which covers the ground under all four feet.</p>
+<h2>Changing the modality from a depth camera to LiDAR</h2>
+<p>I started from the teacher and student setup of <a href="https://arxiv.org/abs/2309.14341">Extreme Parkour</a>, with a front depth camera as the input. The robot walked well on flat ground and uphill. Going down slopes and stairs, it was unsteady, as if it were falling, because a front camera can't see the ground right below the front feet. So I changed the modality from a depth camera to LiDAR, which can cover the ground under all four feet.</p>
 
 <h2>Elevation mapping</h2>
 <p>LiDAR and odometry are combined into an elevation map with <a href="https://arxiv.org/abs/2204.12876">elevation_mapping_cupy</a>, and the policy reads the ground height from it. I added a filter that finds the robot's legs from the joint angles and removes the LiDAR points that hit them.</p>
