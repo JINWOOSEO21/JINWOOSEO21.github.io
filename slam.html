@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Visual SLAM RC car</title>
-<meta name="claude:search" content="Project page on the personal site of Jinwoo Seo, a robotics student. Introduces a small robot, built from a toy car, that maps a room with one camera. One reading column with photos, a system diagram and a replay of the map.">
-<meta name="description" content="How Jinwoo Seo turned a toy car into a robot that maps a room with one camera.">
+<meta name="claude:search" content="Project page on the personal site of Jinwoo Seo, a robotics student. Introduces an RC car that maps a room with one camera. One reading column with photos, a system diagram and a replay of the map.">
+<meta name="description" content="How Jinwoo Seo built an RC car that maps a room with one camera.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main class="project">
@@ -20,9 +20,9 @@
 <h1>Visual SLAM on a low-cost RC car</h1>
 <p class="meta">Personal project, Dec 2025 – Sep 2026</p>
 <p class="links"><a href="https://github.com/JINWOOSEO21/monocular-visual-slam-orbslam3">Code</a></p>
-<p class="lead">A small robot that maps a room with a single camera and recognizes places it has already visited. I built it from an Arduino line-following car, with new power, wiring, sensors and computer, and a ROS 2 system that runs across the car and a PC.</p>
+<p class="lead">An RC car that maps a room with a single camera and recognizes places it has already visited. I built it from an Arduino line-following car, with new power, wiring, sensors and computer, and a ROS 2 system that runs across the car and a PC.</p>
 
-<figure><video src="images/slam.mp4" poster="images/slam.jpg" autoplay muted loop playsinline aria-label="Replay of the map growing while the car drives around a room"></video>
+<figure class="mid"><video src="images/slam.mp4" poster="images/slam.jpg" autoplay muted loop playsinline aria-label="Replay of the map growing while the car drives around a room"></video>
 <figcaption>A 292 second drive, replayed at 20 times the speed.</figcaption></figure>
 
 <h2>Hardware</h2>
@@ -32,9 +32,9 @@
 </div>
 <ul>
   <li><b>Computer:</b> a Raspberry Pi 4B with ROS 2.</li>
-  <li><b>Sensors:</b> a camera, an IMU and wheel encoders. The camera is tilted up by 20° to keep walls and furniture in view.</li>
-  <li><b>Power:</b> two 18650 lithium cells for the motors, which hold a steady voltage, and a power bank for the computer.</li>
-  <li><b>Wiring:</b> 16 AWG wires, which lose less voltage under load.</li>
+  <li><b>Sensors:</b> an IMX219 camera, an MPU6050 IMU and wheel encoders. The camera is tilted up by 20° to keep walls and furniture in view.</li>
+  <li><b>Power:</b> 2×18650 lithium cells for the motors, which hold a steady voltage, and a power bank for the computer.</li>
+  <li><b>Wiring:</b> 16 AWG wires + 24 AWG wires.</li>
 </ul>
 
 <h2>System</h2>
@@ -49,7 +49,7 @@
 <h2>Mapping</h2>
 <p>I first used RTAB-Map and then moved to ORB-SLAM3, which refines each 3D point from many views. Wheel odometry gives the map its real-world scale.</p>
 <p>In the final run, the car drove 12.9 m in 292 seconds. ORB-SLAM3 merged two maps along the way and closed the loop when the car came back to its starting area.</p>
-<figure><img src="images/slam-map.png" alt="Top view of the map. The car's path makes an oval, with the loop closure marked near the start.">
+<figure class="mid"><img src="images/slam-map.png" alt="Top view of the map. The car's path makes an oval, with the loop closure marked near the start.">
 <figcaption>Top view of the final map: 12.9 m of driving and 243 keyframes. The star marks where the car recognized its starting area.</figcaption></figure>
 </main>
 <script>

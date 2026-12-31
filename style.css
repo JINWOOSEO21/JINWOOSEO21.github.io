@@ -49,6 +49,7 @@ p{margin:0 0 14px}
 figure{margin:26px 0}
 figure img,figure video{width:100%;height:auto;display:block;border-radius:4px;background:#fff}
 figure .tall{max-width:440px}
+.mid{max-width:75%}
 figcaption{color:var(--soft);font-size:16px;margin-top:8px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .scroll{overflow-x:auto}.scroll img{min-width:680px}
@@ -70,6 +71,7 @@ th{color:var(--soft)}tr.pick td{font-weight:600}
   .work{gap:14px}
   .head{flex-direction:column;gap:0}
   .rows li{gap:16px}
+  .mid{max-width:none}
   .flow{grid-template-columns:1fr}
   .flow li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-26px;translate:50% 0}
 }
