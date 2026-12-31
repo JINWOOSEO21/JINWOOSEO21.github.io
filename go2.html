@@ -46,12 +46,13 @@
 <figcaption>Average return during training. "Scandots" gets the true ground height and "LiDAR" gets the noisy estimated map. The LiDAR policy reaches a similar return of about 18.</figcaption></figure>
 
 <h2>Robustness to slips and pushes</h2>
-<p>I extended the training with three changes to make the robot steadier when it walks uphill:</p>
+<p>I extended the training with three changes to make the robot steadier on slopes:</p>
 <ul>
   <li><b>Friction:</b> a wider range that includes slippery floors.</li>
   <li><b>Pushes:</b> random pushes that also twist the robot.</li>
   <li><b>Slip penalty:</b> a cost for feet that slide while they touch the ground.</li>
 </ul>
+<p>Before these changes, the robot still didn't slow down when it walked down a slope, so it looked as if it were falling. With them, it slows down and walks down stably. The video of the real robot at the top of this page shows this improved policy.</p>
 </main>
 <script>
 // People who turn motion off see a still picture with a play control.
