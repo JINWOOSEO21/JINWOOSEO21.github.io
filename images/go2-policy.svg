@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3F4A5A"/></marker>
+    <marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0344D"/></marker>
+    <style>
+      .ttl{font-size:15px;font-weight:700;fill:#1F2937}.nm{font-size:14px;font-weight:600;fill:#1F2937}.sm{font-size:12px;fill:#5B6472}
+      .mth{font-family:'Times New Roman','DejaVu Serif',serif;font-style:italic;font-size:17px;fill:#1F2937}
+      .ln{stroke:#3F4A5A;stroke-width:1.6;fill:none}.per{fill:#E4F3EF;stroke:#2E8B76;stroke-width:1.5}.inp{fill:#F3F4F6;stroke:#8A93A3;stroke-width:1.4}
+      .enc{fill:#E8EFFC;stroke:#3B6FD1;stroke-width:1.5}.sim{fill:#FFF6E8;stroke:#D08A1A;stroke-width:1.5;stroke-dasharray:6 4}.pol{fill:#DCE7FB;stroke:#2B5CC0;stroke-width:1.8}
+    </style>
+  </defs>
+  <rect width="1200" height="560" fill="#FFFFFF"/>
+  <rect x="16" y="40" width="336" height="430" rx="12" fill="#F7FBFA" stroke="#B8DED5" stroke-width="1.2"/>
+  <text x="32" y="66" class="ttl">Terrain Perception</text>
+  <rect x="36" y="94" width="122" height="52" rx="8" class="per"/><text x="97" y="125" class="nm" text-anchor="middle">LiDAR</text>
+  <rect x="36" y="176" width="122" height="52" rx="8" class="per"/><text x="97" y="207" class="nm" text-anchor="middle">Odometry</text>
+  <rect x="112" y="84" width="56" height="20" rx="10" fill="#FCE8C8" stroke="#D08A1A"/><text x="140" y="98" font-size="11" font-weight="600" fill="#9A5B00" text-anchor="middle">+ noise</text>
+  <rect x="112" y="166" width="56" height="20" rx="10" fill="#FCE8C8" stroke="#D08A1A"/><text x="140" y="180" font-size="11" font-weight="600" fill="#9A5B00" text-anchor="middle">+ noise</text>
+  <rect x="196" y="126" width="140" height="70" rx="8" class="per"/><text x="266" y="157" class="nm" text-anchor="middle">elevation_</text><text x="266" y="175" class="nm" text-anchor="middle">mapping_cupy</text>
+  <path d="M158 120 L193 148" class="ln" marker-end="url(#a)"/><path d="M158 202 L193 175" class="ln" marker-end="url(#a)"/><path d="M266 196 V229" class="ln" marker-end="url(#a)"/>
+  <g transform="translate(226,234)">
+    <path fill="#CFEDE5" d="M0 0h16v32h-16zM16 32h16v16h-16zM32 48h16v16h-16z"/><path fill="#B2E1D5" d="M16 0h16v32h-16zM32 32h16v16h-16zM48 48h16v16h-16z"/>
+    <path fill="#8FD0C0" d="M32 0h16v32h-16zM48 32h16v16h-16zM64 48h16v16h-16z"/><path fill="#6DBFAB" d="M48 0h16v32h-16zM64 32h16v16h-16z"/><path fill="#4EAB95" d="M64 0h16v32h-16z"/><path fill="#E2F4EF" d="M0 32h16v32h-16zM16 48h16v16h-16z"/>
+    <path d="M16 0V64M32 0V64M48 0V64M64 0V64M0 16H80M0 32H80M0 48H80" stroke="#FFFFFF"/><rect width="80" height="64" fill="none" stroke="#2E8B76" stroke-width="1.4"/>
+  </g>
+  <text x="266" y="318" class="sm" text-anchor="middle">Elevation map</text>
+  <rect x="36" y="380" width="160" height="58" rx="8" class="sim"/><text x="116" y="405" class="nm" text-anchor="middle">GT height scan</text><text x="116" y="424" class="sm" text-anchor="middle">simulation only</text>
+  <rect x="390" y="92" width="140" height="56" rx="8" class="inp"/><text x="460" y="115" class="nm" text-anchor="middle">Proprioception</text><text x="460" y="138" class="mth" text-anchor="middle">o<tspan font-size="11" dy="4">t</tspan></text>
+  <rect x="390" y="202" width="140" height="56" rx="8" class="inp"/><text x="460" y="225" class="nm" text-anchor="middle">Terrain scan</text><text x="460" y="248" class="mth" text-anchor="middle">m<tspan font-size="11" dy="4">t</tspan></text>
+  <rect x="390" y="317" width="140" height="56" rx="8" class="sim"/><text x="460" y="340" class="nm" text-anchor="middle">Privileged info</text><text x="460" y="363" class="mth" text-anchor="middle">e<tspan font-size="11" dy="4">t</tspan></text>
+  <rect x="390" y="427" width="140" height="56" rx="8" class="inp"/><text x="460" y="450" class="nm" text-anchor="middle">History</text><text x="460" y="473" class="mth" text-anchor="middle">o<tspan font-size="11" dy="4">t−H:t−1</tspan></text>
+  <path d="M306 266 H366 V230 H387" class="ln" marker-end="url(#a)"/><text x="314" y="258" font-size="11.5" font-weight="700" fill="#2E8B76">Main</text>
+  <path d="M196 409 H366 V258" fill="none" stroke="#D08A1A" stroke-width="1.6" stroke-dasharray="6 4"/><text x="290" y="401" font-size="11.5" font-weight="700" fill="#B06F00">Warm-up</text>
+  <path d="M572 90 L712 104 L712 136 L572 150 Z" class="enc"/><text x="640" y="125" class="nm" text-anchor="middle">Estimator</text>
+  <path d="M572 200 L712 214 L712 246 L572 260 Z" class="enc"/><text x="640" y="235" class="nm" text-anchor="middle">Scan Encoder</text>
+  <path d="M572 315 L712 329 L712 361 L572 375 Z" class="sim"/><text x="640" y="342" class="nm" text-anchor="middle">Privileged</text><text x="640" y="358" class="nm" text-anchor="middle">Encoder</text>
+  <path d="M572 425 L712 439 L712 471 L572 485 Z" class="enc"/><text x="640" y="452" class="nm" text-anchor="middle">Adaptation</text><text x="640" y="468" class="nm" text-anchor="middle">Module</text>
+  <path d="M530 120 H569" class="ln" marker-end="url(#a)"/><path d="M530 230 H569" class="ln" marker-end="url(#a)"/><path d="M530 345 H569" fill="none" stroke="#D08A1A" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#a)"/><path d="M530 455 H569" class="ln" marker-end="url(#a)"/>
+  <text x="736" y="112" class="mth">v̂<tspan font-size="11" dy="4">t</tspan></text><text x="736" y="222" class="mth">l<tspan font-size="11" dy="4">t</tspan></text><text x="736" y="337" class="mth">z<tspan font-size="11" dy="4">t</tspan></text><text x="736" y="447" class="mth">ẑ<tspan font-size="11" dy="4">t</tspan></text>
+  <path d="M760 352 V448" fill="none" stroke="#C0344D" stroke-width="1.5" stroke-dasharray="5 4" marker-start="url(#aR)" marker-end="url(#aR)"/><text x="769" y="404" font-size="12.5" font-weight="700" fill="#C0344D">ROA</text>
+  <path d="M712 345 H790 L822 397" fill="none" stroke="#D08A1A" stroke-width="1.6" stroke-dasharray="6 4"/><path d="M712 455 H790 L822 403" class="ln"/><circle cx="826" cy="400" r="5" fill="#3F4A5A"/>
+  <text x="804" y="372" font-size="11" fill="#B06F00" text-anchor="middle">train</text><text x="806" y="438" font-size="11" fill="#2B5CC0" font-weight="600" text-anchor="middle">deploy</text>
+  <rect x="852" y="66" width="14" height="350" rx="5" fill="#3B6FD1"/><text x="859" y="56" class="sm" text-anchor="middle" font-weight="600">concat</text>
+  <path d="M460 92 V76 H849" class="ln" marker-end="url(#a)"/><path d="M712 120 H849" class="ln" marker-end="url(#a)"/><path d="M712 230 H849" class="ln" marker-end="url(#a)"/><path d="M831 400 H849" class="ln" marker-end="url(#a)"/>
+  <rect x="906" y="196" width="140" height="84" rx="10" class="pol"/><text x="976" y="232" class="ttl" text-anchor="middle">Policy</text><text x="976" y="258" class="mth" text-anchor="middle">π</text>
+  <path d="M866 238 H903" class="ln" marker-end="url(#a)"/><path d="M1046 238 H1086" class="ln" marker-end="url(#a)"/><text x="1094" y="234" class="ttl">Action</text><text x="1094" y="258" class="mth">a<tspan font-size="11" dy="4">t</tspan></text>
+  <rect x="390" y="516" width="26" height="14" rx="3" class="sim"/><text x="424" y="528" class="sm">simulation-only (training)</text>
+  <path d="M600 523 H632" fill="none" stroke="#C0344D" stroke-width="1.5" stroke-dasharray="5 4"/><text x="640" y="528" class="sm">latent regularization</text>
+  <rect x="800" y="516" width="44" height="14" rx="7" fill="#FCE8C8" stroke="#D08A1A"/><text x="852" y="528" class="sm">noise gradually increased during main training</text>
+</svg>

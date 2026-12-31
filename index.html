@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jinwoo Seo</title>
+<meta name="claude:search" content="Personal research homepage of Jinwoo Seo, a robotics student at Seoul National University. One reading column with a photo card and short bio on top, then recent work, publications, experience and honors, with a page for each project. Also called an academic website, portfolio or personal site.">
+<meta name="description" content="Jinwoo Seo, robotics student at Seoul National University. Humanoid whole-body control and reinforcement learning.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="intro">
+  <div><img src="images/photo.jpg" alt="Portrait of Jinwoo Seo"></div>
+  <div>
+    <h1>Jinwoo Seo</h1>
+    <p>I'm an undergraduate in Electrical and Computer Engineering at Seoul National University. In January 2027, I'm joining the <b><a href="https://srl.snu.ac.kr/">Scalable Robot Learning Lab</a></b> as an intern, advised by <b><a href="https://youngwoon.github.io/">Prof. Youngwoon Lee</a></b>.</p>
+    <p>Before that, I was an intern at KAIST's <b><a href="https://imsquared.github.io/people">HuGe Lab</a></b> with <b><a href="https://beomjoonkim.github.io/">Prof. Beomjoon Kim</a></b>, at MAUM AI, and at SNU's <b><a href="https://3d.snu.ac.kr/">3D Vision Lab</a></b> with <b>Prof. Young Min Kim</b>.</p>
+    <p>I want to build humanoids that take over hard and dangerous physical work. I'm most interested in whole-body control with reinforcement learning, and in robots that perform reliably under varying dynamics.</p>
+    <p class="links"><a href="Jinwoo_Seo_CV.pdf">CV</a><a href="https://scholar.google.com/citations?user=sxTwl8wAAAAJ">Google Scholar</a><a href="https://github.com/JINWOOSEO21">GitHub</a><a href="https://www.linkedin.com/in/jinwoo-seo-2b10733a3/">LinkedIn</a><a href="mailto:jinuseo21@gmail.com">Email</a></p>
+  </div>
+</section>
+
+<h2>Publications</h2>
+
+<article class="work">
+  <a href="https://sangminkim-99.github.io/poil/"><video src="images/poil.mp4" poster="images/poil.jpg" autoplay muted loop playsinline aria-label="A robot arm hangs a mug on a rack while a person pushes the mug away"></video></a>
+  <div>
+    <div class="head"><h3><a href="https://sangminkim-99.github.io/poil/">POIL: Point-based One-Shot Imitation Learning with Stable Dynamical Systems</a></h3><span>Preprint, 2026</span></div>
+    <p class="authors">Sang Min Kim, <b>Jinwoo Seo</b>, Hyeongjun Heo, Junho Lee, Yonghyeon Lee, Young Min Kim</p>
+    <p>A robot sees a task once and repeats it with objects of a different shape. The same 3D points on the object are used to transfer the motion and to control the arm, so it can recover when someone pushes it. I worked on matching points between the demo and new objects, and on tracking those points while the robot moves.</p>
+    <p class="links"><a href="https://sangminkim-99.github.io/poil/">Project page</a><a href="https://arxiv.org/abs/2609.30404">Paper</a><a href="https://github.com/sangminkim-99/POIL_official">Code</a></p>
+  </div>
+</article>
+
+<h2>Recent work</h2>
+
+<article class="work">
+  <a href="go2.html"><video src="images/go2-thumb.mp4" poster="images/go2-thumb.jpg" autoplay muted loop playsinline aria-label="A blue and gray Unitree Go2 robot dog walks over a ramp"></video></a>
+  <div>
+    <div class="head"><h3><a href="go2.html">Walking on uneven ground with a Unitree Go2</a></h3><span>Aug – Sep 2026</span></div>
+    <p>I trained one policy in simulation for flat ground, slopes and stairs, then ran it on a real robot on a ramp. My first version used a front depth camera, but it couldn't see the ground under the robot's feet and came down slopes badly. So I switched to a height map built from LiDAR and odometry.</p>
+    <p class="links"><a href="https://github.com/JINWOOSEO21/Go2-Locomotion">Code</a></p>
+  </div>
+</article>
+
+<article class="work">
+  <a href="slam.html"><video class="map" src="images/slam.mp4" poster="images/slam.jpg" autoplay muted loop playsinline aria-label="A map of a room growing as the car drives a loop"></video></a>
+  <div>
+    <div class="head"><h3><a href="slam.html">Visual SLAM on a low-cost RC car</a></h3><span>Dec 2025 – Sep 2026</span></div>
+    <p>I rebuilt a line-following toy car into a robot that maps a room with a single camera. Tracking kept failing because the camera saw mostly bare floor. After I tilted it up by 20°, the car mapped a 12.9 m drive and recognized a place it had already visited.</p>
+    <p class="links"><a href="https://github.com/JINWOOSEO21/monocular-visual-slam-orbslam3">Code</a></p>
+  </div>
+</article>
+
+<article class="work">
+  <a href="rc-control.html"><video src="images/rc-line-thumb.mp4" poster="images/rc-line-thumb.jpg" autoplay muted loop playsinline aria-label="A small car following an S-shaped path on a wooden floor"></video></a>
+  <div>
+    <div class="head"><h3><a href="rc-control.html">Following an S-curve with NMPC and PID</a></h3><span>Apr – Jun 2026</span></div>
+    <p>For a modern control class, I made the same RC car follow an S-shaped path. A nonlinear MPC on a PC plans the speed and turn rate, and a PID controller on the car makes the wheels keep up. Most of the work was dealing with slow motors and coarse wheel encoders.</p>
+  </div>
+</article>
+
+<h2>Experience</h2>
+<ul class="rows">
+  <li><div><b>Scalable Robot Learning Lab, SNU</b>, intern with Prof. Youngwoon Lee</div><span>from Jan 2027</span></li>
+  <li><div><b>HuGe Lab, KAIST</b>, intern with Prof. Beomjoon Kim</div><span>Oct – Dec 2026</span></li>
+  <li><div><b>MAUM AI</b>, intern on legged locomotion</div><span>Aug – Sep 2026</span></li>
+  <li><div><b>3D Vision Lab, SNU</b>, intern with Prof. Young Min Kim</div><span>Jul 2025 – Jun 2026</span></li>
+</ul>
+
+<h2>Education and honors</h2>
+<ul class="rows">
+  <li><div><b>Seoul National University</b>, B.S. in Electrical and Computer Engineering, expected Aug 2027</div><span>2021 – now</span></li>
+  <li><div><b>Academic Excellence Scholarship</b>, Seoul National University</div><span>2025 – 2026</span></li>
+</ul>
+
+<p class="end">The code for my own projects is <a href="https://github.com/JINWOOSEO21">on GitHub</a>.</p>
+</main>
+<script>
+// People who turn motion off see a still picture with a play control.
+if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+  document.querySelectorAll('video').forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });
+</script>
+</body>
+</html>

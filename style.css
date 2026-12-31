@@ -1,0 +1,77 @@
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#12151a);--card:light-dark(#eef2f7,#1c222b);--ink:light-dark(#15181d,#eceef1);
+  --soft:light-dark(#565d68,#a9b1bd);--link:light-dark(#1546a8,#8fb4ff);--rule:light-dark(#d5dfed,#2e3846)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Newsreader,Georgia,serif;overflow-x:clip}
+main{max-width:912px;margin:auto;padding:72px 24px 88px}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:46px;line-height:1.05;letter-spacing:-.01em;margin-bottom:18px}
+h2{font-size:27px;line-height:1.2;margin:60px 0 24px}
+h3{font-size:19px;line-height:1.35}
+p{margin:0 0 14px}
+
+/* Top card: photo on the left, bio on the right */
+.intro{display:grid;grid-template-columns:1fr 2fr;background:var(--card);border-radius:6px;overflow:hidden}
+.intro>div:last-child{padding:28px 36px 18px}
+.intro b{font-weight:600}
+.intro img{width:100%;height:100%;object-fit:cover;object-position:65% 50%;display:block}
+
+/* One piece of work: picture on the left, words on the right */
+.work{display:grid;grid-template-columns:270px 1fr;gap:24px;margin-bottom:40px;align-items:start}
+.work img,.work video{width:100%;display:block;border-radius:4px;aspect-ratio:3/2;object-fit:cover}
+.work .map{border:1px solid var(--rule)}
+.head{display:flex;justify-content:space-between;gap:20px;align-items:baseline;margin-bottom:6px}
+.head span,li span{flex:none;font-style:italic;color:var(--soft);white-space:nowrap}
+.work p{color:var(--soft);font-size:17px;margin-bottom:10px}
+.authors{color:var(--ink)!important}
+.authors b{font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.links a{margin-right:18px;display:inline-block}
+
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;justify-content:space-between;gap:24px;margin-bottom:12px;color:var(--soft)}
+.rows b{font-weight:500;color:var(--ink)}
+.end{margin-top:52px}
+
+/* Project pages */
+.project{max-width:808px}
+.project h1{font-size:40px;line-height:1.12;margin:22px 0 12px}
+.project h2{font-size:25px;margin:48px 0 14px}
+.project .meta{color:var(--soft);font-style:italic;margin-bottom:6px}
+.project .lead{font-size:20px;margin:26px 0}
+.project ul:not(.rows){margin:0 0 14px;padding-left:22px}
+.project ul:not(.rows) li{margin-bottom:8px}
+.project b{font-weight:600}
+figure{margin:26px 0}
+figure img,figure video{width:100%;height:auto;display:block;border-radius:4px;background:#fff}
+figure .tall{max-width:440px}
+figcaption{color:var(--soft);font-size:16px;margin-top:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.scroll{overflow-x:auto}.scroll img{min-width:680px}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:17px}
+th,td{text-align:left;font-weight:400;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}
+th{color:var(--soft)}tr.pick td{font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:22px 0;padding:0;list-style:none}
+.project .flow{padding:0;margin:22px 0}
+.flow li{position:relative;background:var(--card);border-radius:6px;padding:14px 16px;font-size:16px;line-height:1.4}
+.flow li b{display:block;font-size:18px}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-23px;top:50%;translate:0 -50%;color:var(--soft)}
+
+@media(max-width:640px){
+  main{padding:24px 18px 56px}
+  h1{font-size:40px}.project h1{font-size:32px}
+  h2{margin-top:48px}
+  .intro,.work,.pair{grid-template-columns:1fr}
+  .intro>div:last-child{padding:24px 20px 10px}
+  .work{gap:14px}
+  .head{flex-direction:column;gap:0}
+  .rows li{gap:16px}
+  .flow{grid-template-columns:1fr}
+  .flow li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-26px;translate:50% 0}
+}
+.clips{margin:26px 0}.clips figure{margin:0}
+.clips video{aspect-ratio:16/9;object-fit:cover}

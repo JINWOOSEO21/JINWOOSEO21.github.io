@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Visual SLAM RC car</title>
+<meta name="claude:search" content="Project page on the personal site of Jinwoo Seo, a robotics student. Explains how a toy car became a small robot that maps a room with one camera, from wiring to loop closure. One reading column with photos, a system diagram and a replay of the map.">
+<meta name="description" content="How Jinwoo Seo turned a toy car into a robot that maps a room with one camera.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="project">
+<a href="index.html">← Jinwoo Seo</a>
+<h1>Visual SLAM on a low-cost RC car</h1>
+<p class="meta">Personal project, Dec 2025 – Sep 2026</p>
+<p class="links"><a href="https://github.com/JINWOOSEO21/monocular-visual-slam-orbslam3">Code</a></p>
+<p class="lead">I started with an Arduino line-following car that had no camera, no IMU and no wheel encoders. I rebuilt its power, wiring, computer and network, until it could map a room and notice when it came back to the same place.</p>
+
+<figure><video src="images/slam.mp4" poster="images/slam.jpg" autoplay muted loop playsinline aria-label="Replay of the map growing while the car drives around a room"></video>
+<figcaption>A 292 second drive, replayed at 20 times the speed.</figcaption></figure>
+
+<h2>Making the car repeatable</h2>
+<div class="pair">
+  <figure><img src="images/rc-car.jpg" alt="Left side of the rebuilt car with its Raspberry Pi, batteries and camera"></figure>
+  <figure><img src="images/rc-car-right.jpg" alt="Right side of the rebuilt car with the camera in front"></figure>
+</div>
+<p>The car ran on four AA batteries, and the motors got weaker as the batteries drained. The same command gave a different drive each time, so no experiment could be repeated.</p>
+<ul>
+  <li><b>Power:</b> I moved the motors to two 18650 lithium cells, which hold a flat voltage for most of their charge.</li>
+  <li><b>Wiring:</b> I replaced the thin 24 AWG wires with 16 AWG, so less voltage is lost under load.</li>
+  <li><b>Sensors:</b> I added a camera, an IMU and wheel encoders.</li>
+</ul>
+
+<h2>Changing the computer</h2>
+<p>My first board, a BeagleBone Black, is 32-bit, and ROS 2 Humble has no official packages for it. It also needed a powered USB hub for the camera and Wi-Fi. A Raspberry Pi 4B solved both: ROS 2 installs directly, the camera and Wi-Fi need no USB, and one power bank is enough.</p>
+
+<h2>Splitting the work between car and PC</h2>
+<p>The Pi is too slow to read the sensors and run SLAM together. So the Pi handles the sensors, the motors and an EKF, and a PC runs SLAM over Wi-Fi.</p>
+<figure><div class="scroll"><img src="images/slam-system.svg" alt="System diagram. The Raspberry Pi runs the camera, IMU, encoder, EKF and motor nodes. The PC runs ORB-SLAM3 and scale alignment."></div>
+<figcaption>What runs on the car and what runs on the PC.</figcaption></figure>
+<ul>
+  <li><b>Finding each other:</b> my home router blocks multicast, so I set CycloneDDS to use unicast.</li>
+  <li><b>Images:</b> the Wi-Fi carried only about 2.3 MB/s, too little for raw video. The car sends JPEG images and the PC unpacks them.</li>
+</ul>
+
+<h2>Getting SLAM to work</h2>
+<p>With RTAB-Map, none of 100 loop candidates became a loop closure. It triangulates only between neighboring images, so with a single camera each view had few and inaccurate 3D points. I switched to ORB-SLAM3, which keeps points seen from many views and improves them together.</p>
+<p>Tracking still failed often, because the camera looked straight ahead and saw mostly bare floor. I tilted it up by 20° so that walls and furniture came into view.</p>
+<ul>
+  <li><b>Before:</b> four maps, each lost within 0.7 to 2.4 seconds.</li>
+  <li><b>After:</b> one 292 second drive, with one map merge and then a loop closure.</li>
+</ul>
+<figure><img src="images/slam-map.png" alt="Top view of the map. The car's path makes an oval, with the loop closure marked near the start.">
+<figcaption>Top view of the final map: 12.9 m of driving and 243 keyframes. The star marks where the car recognized its starting area.</figcaption></figure>
+</main>
+<script>
+// People who turn motion off see a still picture with a play control.
+if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+  document.querySelectorAll('video').forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });
+</script>
+</body>
+</html>
