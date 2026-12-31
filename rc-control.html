@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main class="project">
@@ -21,8 +21,12 @@
 <p class="meta">Apr – Jun 2026</p>
 <p class="lead">Two-layer control that makes a small RC car follow an S-shaped path. A nonlinear MPC plans the motion and a PID loop drives the wheels. I built it on the same car as <a href="slam.html">the SLAM project</a>.</p>
 
-<figure><video class="tall" src="images/rc-line.mp4" poster="images/rc-line.jpg" autoplay muted loop playsinline aria-label="The car follows an S-shaped path away from the camera"></video>
-<figcaption>The car follows the S-curve.</figcaption></figure>
+<div class="duo">
+<figure><img src="images/rc-ref.svg" width="300" height="480" alt="Chart of the reference trajectory, an S-curve that runs 3 meters forward and swings 0.25 meters to the left and then to the right, with the car's pose drawn at seven waypoints">
+<figcaption>The reference trajectory.</figcaption></figure>
+<figure><video width="720" height="936" src="images/rc-line.mp4" poster="images/rc-line.jpg" autoplay muted loop playsinline aria-label="The car follows an S-shaped path away from the camera"></video>
+<figcaption>The real RC car following it.</figcaption></figure>
+</div>
 
 <h2>Control structure</h2>
 <ol class="flow">
