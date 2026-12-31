@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Unitree Go2 locomotion</title>
-<meta name="claude:search" content="Project page on the personal site of Jinwoo Seo, a robotics student. Explains a walking policy for a robot dog trained with reinforcement learning, and why each design choice was made. One reading column with a diagram and a training chart.">
+<meta name="claude:search" content="Project page on the personal site of Jinwoo Seo, a robotics student. Introduces a walking policy for a quadrupedal robot trained with reinforcement learning, from sensing to deployment on the real robot. One reading column with a diagram and a training chart.">
 <meta name="description" content="How Jinwoo Seo trained a walking policy for a Unitree Go2 with LiDAR and reinforcement learning.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,51 +14,43 @@
 <body>
 <main class="project">
 <a href="index.html">← Jinwoo Seo</a>
-<h1>Walking on uneven ground with a Unitree Go2</h1>
+<h1>Quadrupedal locomotion on uneven terrain</h1>
 <p class="meta">Intern at MAUM AI, Aug – Sep 2026</p>
 <p class="links"><a href="https://github.com/JINWOOSEO21/Go2-Locomotion">Code</a></p>
-<p class="lead">I wanted one policy that lets a robot dog walk on flat ground, slopes and stairs. I did the whole project myself, from training in Isaac Lab to running the policy on the real robot.</p>
+<p class="lead">A single walking policy that takes a quadrupedal robot, the Unitree Go2, over flat ground, slopes and stairs. I built the whole project myself, from training in Isaac Lab to deployment on the real robot.</p>
 
 <div class="pair clips">
 <figure><video src="images/go2-real.mp4" poster="images/go2-real.jpg" autoplay muted loop playsinline aria-label="A real Unitree Go2 walks up a ramp and down the other side"></video>
 <figcaption>The real robot on a ramp.</figcaption></figure>
-<figure><video src="images/go2-sim.mp4" poster="images/go2-sim.jpg" autoplay muted loop playsinline aria-label="A simulated robot dog walks over rough slopes"></video>
+<figure><video src="images/go2-sim.mp4" poster="images/go2-sim.jpg" autoplay muted loop playsinline aria-label="A simulated quadrupedal robot walks over rough slopes"></video>
 <figcaption>Rough slopes in simulation.</figcaption></figure>
 </div>
 
 <figure><div class="scroll"><img src="images/go2-policy.svg" alt="Policy diagram. LiDAR and odometry make an elevation map, which joins body sensing and history as the input to one policy that outputs actions."></div>
 <figcaption>The policy reads a height map of the ground, the robot's own joint and body sensing, and a short history. Orange parts exist only in simulation.</figcaption></figure>
 
-<h2>Why I moved from a depth camera to LiDAR</h2>
-<p>I started from the teacher and student setup of <a href="https://arxiv.org/abs/2309.14341">Extreme Parkour</a>, with a front depth camera as the input. The robot walked well on flat ground and uphill. Going down slopes and stairs, it was unsteady, as if it were falling.</p>
-<p>The reason was simple. A front camera can't see the ground right below the front feet. LiDAR can cover the ground under all four feet, so I changed the sensor.</p>
+<h2>From depth camera to LiDAR</h2>
+<p>The first version followed the teacher and student setup of <a href="https://arxiv.org/abs/2309.14341">Extreme Parkour</a>, with a front depth camera as the input. I changed the modality to LiDAR, which covers the ground under all four feet.</p>
 
-<h2>Why a height map and not raw points</h2>
-<ul>
-  <li><b>Raw point clouds</b> would need a very precise LiDAR simulation, which makes it hard to move from simulation to the real robot.</li>
-  <li><b>Voxels</b> use too much memory.</li>
-  <li><b>A height map</b> hides those sensor details from the policy. I build it from LiDAR and odometry with <a href="https://arxiv.org/abs/2204.12876">elevation_mapping_cupy</a>.</li>
-</ul>
-<p>One problem was that the LiDAR also sees the robot's own legs and mistakes them for terrain. I added a filter that works out where the legs are from the joint angles and removes those points.</p>
+<h2>Elevation mapping</h2>
+<p>LiDAR and odometry are combined into an elevation map with <a href="https://arxiv.org/abs/2204.12876">elevation_mapping_cupy</a>, and the policy reads the ground height from it. I added a filter that finds the robot's legs from the joint angles and removes the LiDAR points that hit them.</p>
 
-<h2>One policy, trained only with RL</h2>
-<p>In a teacher and student setup, the student learns by copying, so the teacher limits how good it can get. Once both of them used a height map, I no longer needed two networks. Hidden facts such as friction and mass can go into a single policy with <a href="https://arxiv.org/abs/2107.04034">RMA</a> and <a href="https://arxiv.org/abs/2210.10044">ROA</a>, so I trained one policy with RL from start to end.</p>
-<p>If training starts with realistic sensor noise, the policy may learn to ignore the map. So I trained in two steps:</p>
+<h2>One policy, trained with RL</h2>
+<p>I replaced the teacher and student with a single policy, trained with RL from start to end. An adaptation module based on <a href="https://arxiv.org/abs/2107.04034">RMA</a> and <a href="https://arxiv.org/abs/2210.10044">ROA</a> estimates hidden properties, such as friction and mass, from the robot's recent history. The rewards build on those of Extreme Parkour, and training runs in two stages:</p>
 <ul>
   <li><b>Warm-up:</b> the policy sees the true ground height from the simulator.</li>
-  <li><b>Main training:</b> it sees the map estimated from LiDAR and odometry. Noise starts at zero and grows slowly, including the drift that odometry builds up over time.</li>
+  <li><b>Main training:</b> the policy sees the map estimated from LiDAR and odometry. Sensor noise and odometry drift start at zero and grow slowly.</li>
 </ul>
-<p>I started with the reward terms and weights of Extreme Parkour.</p>
 
 <figure><img src="images/go2-return.png?v=3" alt="Line chart of mean return against training iteration for the scandots and LiDAR policies, between 10 and 20">
 <figcaption>Average return during training. "Scandots" gets the true ground height and "LiDAR" gets the noisy estimated map. The LiDAR policy reaches a similar return of about 18.</figcaption></figure>
 
-<h2>Making it harder to slip</h2>
-<p>The trained policy was still weak against slipping and pushes when it walked uphill. I changed three things in training:</p>
+<h2>Robustness to slips and pushes</h2>
+<p>I extended the training with three changes to make the robot steadier when it walks uphill:</p>
 <ul>
-  <li><b>Friction:</b> I widened the range toward slippery floors.</li>
-  <li><b>Pushes:</b> the random pushes now also twist the robot, not only shove it.</li>
-  <li><b>Slip penalty:</b> a foot that slides while it touches the ground costs reward.</li>
+  <li><b>Friction:</b> a wider range that includes slippery floors.</li>
+  <li><b>Pushes:</b> random pushes that also twist the robot.</li>
+  <li><b>Slip penalty:</b> a cost for feet that slide while they touch the ground.</li>
 </ul>
 </main>
 <script>

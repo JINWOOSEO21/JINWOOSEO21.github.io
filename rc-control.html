@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>RC car path following</title>
-<meta name="claude:search" content="Project page on the personal site of Jinwoo Seo, a robotics student. Explains how a small car follows an S-shaped path with two layers of control, nonlinear MPC above PID. One reading column with a video, a four-step diagram and a tuning table.">
+<meta name="claude:search" content="Project page on the personal site of Jinwoo Seo, a robotics student. Introduces a small car that follows an S-shaped path with two layers of control, nonlinear MPC above PID. One reading column with a video, a four-step diagram and a tuning table.">
 <meta name="description" content="How Jinwoo Seo made an RC car follow an S-curve with nonlinear MPC and PID control.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,46 +16,42 @@
 <a href="index.html">← Jinwoo Seo</a>
 <h1>Following an S-curve with NMPC and PID</h1>
 <p class="meta">Modern control class project, Apr – Jun 2026</p>
-<p class="lead">I used the same RC car to see how control theory holds up on cheap hardware. The task was to follow an S-shaped path on the floor of my room.</p>
+<p class="lead">Two-layer control that makes a small RC car follow an S-shaped path. A nonlinear MPC plans the motion and a PID loop drives the wheels. I built it for a modern control class, on the same car as <a href="slam.html">the SLAM project</a>.</p>
 
 <figure><video class="tall" src="images/rc-line.mp4" poster="images/rc-line.jpg" autoplay muted loop playsinline aria-label="The car follows an S-shaped path away from the camera"></video>
 <figcaption>The car follows the S-curve.</figcaption></figure>
 
-<h2>Two layers</h2>
+<h2>Control structure</h2>
 <ol class="flow">
   <li><b>S-curve</b>315 waypoints</li>
   <li><b>Nonlinear MPC</b>on a PC, 5 Hz, picks the speed and turn rate</li>
   <li><b>PID</b>on the Raspberry Pi, 25 Hz, sets the motor power</li>
   <li><b>Car</b>encoders and gyro report back its position and heading</li>
 </ol>
-<p>Planning and motor control need different speeds. The planner looks 4 seconds ahead and takes about 10 ms per solve on the PC. The PID loop runs on the car, so the network can't delay it.</p>
+<p>The planner looks 4 seconds ahead and solves in about 10 ms on the PC. The PID loop runs on the car itself.</p>
 
-<h2>Why a nonlinear MPC</h2>
+<h2>Nonlinear MPC</h2>
 <ul>
-  <li><b>Heading:</b> how the car moves depends on the sine and cosine of its heading, so the model isn't linear.</li>
-  <li><b>Minimum speed:</b> below some speed the motors stall. "Go fast enough, forward or backward" is not a convex limit, so a linear MPC can't handle it.</li>
+  <li><b>Model:</b> the car's motion as a nonlinear function of its heading.</li>
+  <li><b>Minimum speed:</b> a constraint that keeps the motors above the speed where they stall, both forward and backward.</li>
+  <li><b>Wheel limits:</b> speed limits on the left and right wheels, so that every command is one the wheels can reach.</li>
+  <li><b>Smooth commands:</b> a limit on how much the speed changes between steps, matched to motors that take about 0.5 seconds to reach a new speed.</li>
 </ul>
 
-<h2>What the real car taught me</h2>
+<h2>Wheel control and sensing</h2>
 <ul>
-  <li><b>The motors are slow.</b> They need about 0.5 seconds to reach a new speed. At first the planner sent commands at 10 Hz, and the wheels never caught up. I lowered it to 5 Hz and limited how much the speed may change between steps.</li>
-  <li><b>The encoders are coarse.</b> At 50 Hz, one tick already meant a jump of 0.26 m/s in the measured speed. At 25 Hz the jump is half as big, so I ran the PID slower to make it better.</li>
-  <li><b>Limits belong to the wheels.</b> Limiting the car's speed and turn rate still asked one wheel for a speed it couldn't reach. I moved the limits to the left and right wheel speeds.</li>
-  <li><b>Wheels alone give a poor heading.</b> I combined the encoders with the gyro in a complementary filter.</li>
+  <li><b>Feedforward and PID:</b> a measured motor model sets most of the motor power, and PID corrects the rest.</li>
+  <li><b>Heading:</b> a complementary filter combines the wheel encoders with the gyro.</li>
 </ul>
 
-<h2>Tuning the PID</h2>
-<p>I tuned for a jump from 0 to 0.4 m/s, about the largest change the motors allow. A feedforward term from a measured motor model does most of the work, and PID corrects the rest.</p>
+<h2>PID tuning</h2>
+<p>I compared gains on a jump from 0 to 0.4 m/s. The final controller, in bold, has the smallest final error.</p>
 <table>
 <tr><th>Kp</th><th>Ki</th><th>Rise time</th><th>Overshoot</th><th>Final error</th></tr>
 <tr><td>100</td><td>0</td><td>0.40 s</td><td>1%</td><td>12.3%</td></tr>
 <tr><td>300</td><td>0</td><td>0.08 s</td><td>6%</td><td>6.7%</td></tr>
 <tr class="pick"><td>300</td><td>40</td><td>0.12 s</td><td>17%</td><td>3.9%</td></tr>
 </table>
-<p>I chose the last row. It overshoots more, but it ends closest to the speed that the planner asked for. I left the D term at zero because the encoder signal is too noisy.</p>
-
-<h2>What is still weak</h2>
-<p>The planner assumes that the wheels reach a new speed at once, and they don't. The position also comes only from the wheels, so its error keeps growing on long drives. A camera can fix that second problem, which is part of what I did in <a href="slam.html">the SLAM project</a>.</p>
 </main>
 <script>
 // People who turn motion off see a still picture with a play control.
