@@ -50,7 +50,7 @@ figure{margin:26px 0}
 figure img,figure video{width:100%;height:auto;display:block;border-radius:4px;background:#fff}
 .mid{max-width:75%;margin-inline:auto}
 .duo{display:flex;justify-content:center;gap:24px;margin:26px 0}.duo figure{margin:0}
-.duo img,.duo video{width:auto;height:480px}
+.duo img{width:auto;height:480px}.duo video{width:auto;height:432px;margin:28px 0}
 figcaption{color:var(--soft);font-size:16px;margin-top:8px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .scroll{overflow-x:auto}.scroll img{min-width:680px}
@@ -74,7 +74,7 @@ th{color:var(--soft)}tr.pick td{font-weight:600}
   .rows li{gap:16px}
   .mid{max-width:none}
   .duo{flex-direction:column;align-items:center}
-  .duo img,.duo video{max-width:100%;height:auto}
+  .duo img,.duo video{max-width:100%;height:auto;margin:0}
   .flow{grid-template-columns:1fr}
   .flow li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-26px;translate:50% 0}
 }
